@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot" aria-hidden="true"></span>TOKEN RADAR</div>
+  <div class="top-sub">Pre-token protocols, ranked by what a launch would be worth — and what to do about each one.</div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="strip" id="funnel" aria-label="Coverage funnel"></section>
+
+<section class="panel method">
+  <h2>How the value is computed</h2>
+  <p class="formula" id="formula"></p>
+  <div class="stats" id="validation"></div>
+  <p class="note">Implied value is the market cap the fitted model predicts <em>if</em> the protocol launched a token with its record unchanged. It is not a prediction that a token will launch, or when. Every protocol is described as “records no token”, never as proven token-free: the snapshot cannot show a protocol's parent, so a wrapped or staked product whose parent sits off-snapshot could still slip through the screen.</p>
+</section>
+
+<section class="panel controls" aria-label="Board controls">
+  <input id="q" type="search" placeholder="Search name or slug…" autocomplete="off">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+  <select id="sort" aria-label="Sort by">
+    <option value="value">Sort: implied value</option>
+    <option value="net">Sort: net value per hour</option>
+    <option value="roi">Sort: ROI multiple</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7-day growth</option>
+    <option value="age">Sort: age</option>
+  </select>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <span class="count" id="count"></span>
+</section>
+
+<main class="layout">
+  <section class="panel board-wrap">
+    <table class="board" id="board">
+      <colgroup><col style="width:34px"><col><col style="width:98px"><col style="width:74px"><col style="width:58px"><col style="width:52px"><col style="width:172px"><col style="width:86px"><col style="width:56px"></colgroup>
+      <thead><tr>
+        <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+        <th data-k="tvl" class="num">TVL</th><th data-k="growth" class="num">7d</th><th data-k="age" class="num">Age</th>
+        <th data-k="value" class="num">Implied value</th>
+        <th data-k="net" class="num">Net / hour</th><th data-k="roi" class="num">ROI</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <button class="more" id="more">Show more</button>
+  </section>
+
+  <aside class="panel detail" id="detail" aria-label="Protocol detail">
+    <div class="detail-empty" id="detailEmpty">Select a protocol on the board to see its full detail and farm plan.</div>
+    <div id="detailBody" hidden></div>
+  </aside>
+</main>
+
+<section class="panel method">
+  <h2>Farm plans: what a step costs, and what it returns</h2>
+  <p class="note">Every step states its cost and time. Totals price an 8-week window: setup steps once, the recurring step weekly. The farmer scenario assumes 5% of a launch's supply reaches farmers, split across a crowd proxied as 500 + 40·√(TVL/$1M) — a rough crowd-size stand-in, not a measurement. Net per hour = (scenario value − total cost) ÷ total hours. Gas is priced per primary chain from the step templates.</p>
+  <h3>Assumptions, stated plainly</h3>
+  <ul class="assumptions" id="assumptions"></ul>
+</section>
+
+<section class="panel">
+  <h2>Already trading — not ranked, shown for reference</h2>
+  <p class="note">These protocols record a token, so they are not on the board. They are the calibration set the value model learned from: the top 50 by market cap, with their market-cap-to-TVL ratio.</p>
+  <table class="board live" id="live">
+    <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">MCap / TVL</th></tr></thead>
+    <tbody id="liveRows"></tbody>
+  </table>
+</section>
+
+<footer>
+  <p>Data: sealed DefiLlama protocol snapshot, fetched 2026-11-14. No network: every byte on this page ships with it. Model <span id="modelVer"></span> · Board rows are the snapshot's protocols; ranks are the model's claim, not DefiLlama's.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
